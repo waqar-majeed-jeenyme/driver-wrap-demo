@@ -239,7 +239,6 @@ html[lang="ar"] .start h1{letter-spacing:0;line-height:1.25}
 
 <script>
 /* ---------- Demo build. Sample data only: the name and every number are made up. ---------- */
-const API = "/api/year-recap";
 /* TODO(Driver Domain): deep link to next month's tiered bonus campaign screen. Empty means the button only closes the webview. */
 const BONUS_URL = "";
 /* Commercial's 11 personalities (rules file, 23 Dec 2026). The backend picks one; the value is the badge and copy key. */
@@ -1002,32 +1001,14 @@ function fail(key){
   document.querySelector(".bars").style.display = "none"; $("#lang").style.display = "none";
   $("#slides").innerHTML = `<section class="slide active msg"><h1>${T[lang][key+"-T"]}</h1><p>${T[lang][key+"-B"]}</p></section>`;
 }
-/* The app opens /year-in-review/?lang=ar#t=<signed driver token>. The token rides in the fragment so it never
-   reaches server logs, and it is removed from the address bar once read. ?demo=1 shows sample data. */
 async function init(){
   fit();
-  // Parsed by hand: URLSearchParams would turn the "+" of a base64 token into a space.
-  const m = location.hash.match(/[#&]t=([^&]*)/);
-  let token = m ? decodeURIComponent(m[1]) : null;
-  // Kept for this tab only, so a reload inside the webview still works after the address bar is cleaned.
-  try { if(token) sessionStorage.setItem("yir_t", token); else token = sessionStorage.getItem("yir_t"); } catch(e){}
-  if(m) history.replaceState(null, "", location.pathname + location.search);
   if(q.get("lang")) setLang(q.get("lang"));
   let r;
   // Demo extras: &jo=1 for a Jordan driver, &p=RECORD_BREAKER to preview a personality, &km=4456 to preview a distance.
   /* Demo build: always sample data, never calls the API. */
   if(true) r = Object.assign({}, SAMPLE, q.get("jo")==="1" ? {country_code:"JO",area_code:"AMM",currency:"JOD",earnings:14320.5} : {},
     q.get("p") ? {persona:q.get("p")} : {}, q.get("km") ? {km:+q.get("km")} : {});
-  else {
-    if(!token) return fail("ERR-LINK");
-    try {
-      const res = await fetch(API, {headers:{"X-Driver-Token":token, "Accept":"application/json"}, cache:"no-store"});
-      if(res.status===404) return fail("ERR-READY");
-      if(res.status===429 || res.status>=500) return fail("ERR-NET");
-      if(!res.ok) return fail("ERR-LINK");
-      r = (await res.json()).data;
-    } catch(e){ return fail("ERR-NET"); }
-  }
   if(!q.get("lang")) setLang(r.language==="ar" ? "ar" : "en");
   adopt(r); build(); show(+q.get("s")||0); requestAnimationFrame(tick);
 }
