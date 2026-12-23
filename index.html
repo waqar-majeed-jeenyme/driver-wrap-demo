@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23662D91%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23BFD730%27/%3E%3C/svg%3E">
+<title>Jeeny Driver Wrap 2026, demo</title>
+<style>
+@font-face{font-family:"Poppins";src:url("app/fonts/Poppins-Regular.ttf");font-weight:400}
+@font-face{font-family:"Poppins";src:url("app/fonts/Poppins-SemiBold.ttf");font-weight:600}
+@font-face{font-family:"Poppins";src:url("app/fonts/Poppins-Bold.ttf");font-weight:700}
+:root{color-scheme:light;--purple:#662D91;--deep:#45196F;--ink:#1E0A33;--lime:#BFD730;--mist:#EEE4F6;--mute:#6B5C7D}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:#FFFFFF;color:var(--ink)}
+body{font-family:"Poppins",system-ui,sans-serif;font-weight:400;background-color:#FFFFFF;background-image:radial-gradient(#EDE5F4 1.4px,transparent 1.5px);background-size:24px 24px}
+main{min-height:100vh;display:grid;grid-template-columns:minmax(0,440px) auto;gap:72px;align-items:center;justify-content:center;padding:28px 32px}
+.tag{display:inline-block;background:var(--lime);color:var(--deep);font-weight:600;font-size:13px;padding:6px 12px;border-radius:10px;rotate:-2deg;box-shadow:3px 4px 0 rgba(69,25,111,.16)}
+h1{font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.01em;margin-top:18px}
+h1 em{font-style:normal;color:var(--purple)}
+.lede{font-size:17px;line-height:1.6;color:#3F3350;margin-top:14px}
+.panel{margin-top:26px;background:#FFFFFF;border:1px solid #E6DCEF;border-radius:20px;padding:18px;box-shadow:6px 7px 0 rgba(69,25,111,.10);display:grid;gap:16px}
+.row{display:grid;gap:8px}
+.row>span{font-size:13px;font-weight:600;color:var(--mute)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button,select,.act{font:inherit;font-weight:600;font-size:14px;color:var(--deep);background:var(--mist);border:0;border-radius:12px;padding:10px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--purple);color:#FFFFFF}
+select{width:100%;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#45196F 50%),linear-gradient(135deg,#45196F 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.act{background:var(--purple);color:#FFFFFF;text-decoration:none}
+.act.ghost{background:#FFFFFF;color:var(--deep);box-shadow:inset 0 0 0 2px var(--purple)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.hints{margin-top:20px;display:grid;gap:8px;font-size:14px;line-height:1.5;color:#3F3350;list-style:none}
+.hints li{display:flex;gap:10px}
+.hints li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-top:7px;box-shadow:0 0 0 2px var(--deep)}
+.fine{margin-top:18px;font-size:13px;color:var(--mute)}
+/* phone */
+.phonewrap{width:calc(414px*var(--s,1));height:calc(868px*var(--s,1))}
+.phone{width:414px;height:868px;transform:scale(var(--s,1));transform-origin:top left;position:relative;border-radius:58px;padding:12px;background:#1E0A33;box-shadow:0 0 0 2px #3A2552,0 30px 60px rgba(69,25,111,.28),0 8px 18px rgba(30,10,51,.25)}
+.phone::before{content:"";position:absolute;inset-inline-start:-4px;top:170px;width:4px;height:64px;border-radius:3px 0 0 3px;background:#3A2552;box-shadow:0 86px 0 #3A2552}
+.phone::after{content:"";position:absolute;inset-inline-end:-4px;top:210px;width:4px;height:96px;border-radius:0 3px 3px 0;background:#3A2552}
+.screen{width:390px;height:844px;border-radius:46px;overflow:hidden;background:#FFFFFF;position:relative}
+iframe{width:390px;height:844px;border:0;display:block}
+@media (max-width:900px){
+  main{grid-template-columns:1fr;gap:28px;padding:24px 18px 40px;justify-items:center}
+  h1{font-size:34px}
+  .info{max-width:440px}
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="info">
+    <span class="tag">Demo · sample data</span>
+    <h1>Jeeny <em>Driver Wrap</em> 2026</h1>
+    <p class="lede">A driver's year with Jeeny, told in 13 cards. Tap through it on the phone, or open it on your own.</p>
+    <div class="panel">
+      <div class="row"><span>Language</span><div class="seg" data-k="lang"><button data-v="en">English</button><button data-v="ar">العربية</button></div></div>
+      <div class="row"><span>Market</span><div class="seg" data-k="jo"><button data-v="">Saudi Arabia</button><button data-v="1">Jordan</button></div></div>
+      <div class="row"><label for="p"><span style="font-size:13px;font-weight:600;color:var(--mute)">Personality</span></label>
+        <select id="p">
+          <option value="KING_OF_THE_ROAD">King of the Road</option><option value="FREE_SPIRIT">The Free Spirit</option><option value="UNSTOPPABLE_CAPTAIN">The Unstoppable Captain</option>
+          <option value="RECORD_BREAKER">The Record Breaker</option><option value="CHALLENGE_CHASER">The Challenge Chaser</option><option value="HIGHWAY_HERO">The Highway Hero</option>
+          <option value="NIGHT_FALCON">The Night Falcon</option><option value="EARLY_BIRD">The Early Bird</option><option value="SHOOTING_STAR">The Shooting Star</option>
+          <option value="CITY_LIGHTS_CAPTAIN">The City Lights Captain</option><option value="GOLDEN_HOUR_HERO">The Golden Hour Hero</option>
+        </select></div>
+      <div class="acts"><button class="act" id="replay">Play from the start</button><a class="act ghost" id="full" href="app/">Open full screen</a></div>
+    </div>
+    <ul class="hints">
+      <li>Tap the right side of the phone to go forward, the left side to go back.</li>
+      <li>Press and hold to pause a card.</li>
+      <li>Best in a current Chrome. Other browsers show simpler transitions.</li>
+    </ul>
+    <p class="fine">The name and every number shown are made up. No real driver's data is used.</p>
+  </section>
+  <div class="phonewrap"><div class="phone"><div class="screen"><iframe id="f" title="Jeeny Driver Wrap 2026 demo" allow="web-share; accelerometer; gyroscope"></iframe></div></div></div>
+</main>
+<script>
+const st = {lang:"en", jo:"", p:"KING_OF_THE_ROAD"}, f = document.getElementById("f");
+const url = () => "app/?lang="+st.lang+(st.jo ? "&jo=1" : "")+"&p="+st.p;
+function load(){ f.src = url()+"&r="+Date.now(); document.getElementById("full").href = url();
+  document.querySelectorAll(".seg").forEach(g => g.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(st[g.dataset.k]===b.dataset.v)))); }
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { st[b.parentNode.dataset.k] = b.dataset.v; load(); }));
+document.getElementById("p").addEventListener("change", e => { st.p = e.target.value; load(); });
+document.getElementById("replay").addEventListener("click", load);
+function fit(){ document.documentElement.style.setProperty("--s", Math.max(.55, Math.min(1, (innerHeight-56)/868, (innerWidth-36)/414)).toFixed(3)); }
+addEventListener("resize", fit); fit();
+/* On a phone, skip the frame and show the recap itself. */
+if(matchMedia("(max-width:520px) and (pointer:coarse)").matches) location.replace(url()); else load();
+</script>
+</body>
+</html>
