@@ -11,12 +11,11 @@
 @font-face{font-family:"JeenyStyle";src:url("fonts/JeenyStyle-Regular.ttf");font-weight:400}
 @font-face{font-family:"JeenyStyle";src:url("fonts/JeenyStyle-SemiBold.ttf");font-weight:600}
 @font-face{font-family:"JeenyStyle";src:url("fonts/JeenyStyle-Bold.ttf");font-weight:700}
-@font-face{font-family:"Baloo Bhaijaan 2";src:url("fonts/BalooBhaijaan2-VariableFont_wght.ttf");font-weight:400 800}
 :root{--purple:#662D91;--deep:#410E5D;--ink:#1A1347;--lime:#BFD730;--teal:#009689;--teal-d:#00786F;--mist:#ECDFF6;--mute:#7A6A8C;--px:0;--py:0;--k:1}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#FFFFFF;color:var(--ink)}
+/* One font for everything, as the Arabic formatting handover (29 Nov 2026) sets out: JeenyStyle carries Latin, Arabic, digits and the riyal. */
 body{font-family:"JeenyStyle",system-ui,sans-serif;font-weight:600;display:flex;align-items:center;justify-content:center;overflow:hidden}
-html[lang="ar"] body{font-family:"Baloo Bhaijaan 2","JeenyStyle",system-ui,sans-serif}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .n{font-family:"JeenyStyle",sans-serif;font-weight:600;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .reg{font-weight:400}
