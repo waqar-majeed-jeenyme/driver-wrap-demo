@@ -212,6 +212,12 @@ html[dir="rtl"] .earn .amt{justify-content:flex-end}
 
 .toast{position:absolute;z-index:40;inset-inline:24px;bottom:calc(24px + env(safe-area-inset-bottom));background:var(--ink);color:#FFFFFF;border-radius:12px;padding:14px 16px;font-size:14px;line-height:20px;font-weight:400;text-align:center;opacity:0;transform:translateY(12px);transition:.3s;pointer-events:none}
 .toast.show{opacity:1;transform:none}
+.saver{position:absolute;inset:0;z-index:60;background:rgba(26,19,71,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 24px calc(20px + env(safe-area-inset-bottom))}
+.saver[hidden]{display:none}
+.saver img{max-width:100%;max-height:58%;border-radius:16px;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+.saver p{color:#FFFFFF;font-size:14px;line-height:20px;font-weight:400;text-align:center;user-select:text;-webkit-user-select:text}
+.saver .hint{color:var(--lime);font-weight:600}
+.saver .btn{height:48px;flex:none}
 .msg{justify-content:center;align-items:center;text-align:center;gap:14px}
 .msg h1{font-size:26px;line-height:34px}
 .msg p{font-size:16px;line-height:24px;font-weight:400;max-width:30ch}
@@ -238,13 +244,15 @@ html[dir="rtl"] .earn .amt{justify-content:flex-end}
   <button class="sr" id="zb">Previous</button>
   <button class="sr" id="zn">Next</button>
   <div class="toast" id="toast" role="status"></div>
+  <div class="saver" id="saver" hidden><img id="saverImg" alt=""><p id="saverCap"></p><p class="hint" id="saverHint"></p><button class="btn btnW" id="saverClose"></button></div>
 </div>
 
 <template id="logo"><svg role="img" aria-label="Jeeny" viewBox="0 0 865 212" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M283.575 24.6922C249.646 -8.74774 194.442 -8.1692 160.513 25.9882L77.1964 109.808C70.4986 116.542 70.5218 127.465 77.2427 134.176L77.2891 134.223C80.5568 137.463 84.9138 139.244 89.5258 139.221C94.1377 139.221 98.4715 137.393 101.716 134.13L185.287 50.0557C205.543 29.6677 238.638 29.2049 259.009 48.9912L259.542 49.5235C279.774 69.7263 279.821 102.703 259.658 122.999L238.22 144.428C231.476 151.163 231.499 162.109 238.267 168.866C245.011 175.554 255.95 175.531 262.671 168.82L284.201 147.275C317.736 113.534 317.458 58.5488 283.552 24.6922H283.575Z" fill="#662D91"/><path d="M232.01 77.5016C225.243 70.7905 214.281 70.8368 207.56 77.5942L123.989 161.669C103.71 182.057 70.6387 182.519 50.2674 162.733L49.7111 162.201C29.4788 141.998 29.4325 109.021 49.5953 88.7254L71.0327 67.2961C77.7768 60.5618 77.7536 49.6157 70.9863 42.8351C64.2422 36.1471 53.3034 36.1703 46.5824 42.9046L25.0291 64.4265C-8.50595 98.1673 -8.41325 152.967 25.2609 186.592L25.678 187.009C59.6071 220.449 114.811 219.87 148.74 185.736L232.057 101.916C238.754 95.182 238.708 84.2591 231.964 77.5016H232.01Z" fill="#662D91"/><path d="M203.874 178.725C197.13 185.459 197.13 196.382 203.874 203.14C210.619 209.874 221.557 209.874 228.325 203.14C235.069 196.405 235.069 185.482 228.325 178.725C221.581 171.991 210.642 171.991 203.874 178.725Z" fill="#662D91"/><path d="M106.141 32.3062C112.885 25.5719 112.885 14.649 106.141 7.89153C99.397 1.15725 88.4582 1.15725 81.6909 7.89153C74.9468 14.6258 74.9468 25.5488 81.6909 32.3062C88.435 39.0405 99.3739 39.0405 106.141 32.3062Z" fill="#662D91"/></g><g><path d="M406.37 53.1279C399.972 53.1279 394.741 58.3516 394.741 64.7397V154.972C394.741 173.837 387.36 179.576 374.965 180.724H374.848C374.232 180.807 373.632 180.841 372.982 180.891C367.834 181.789 363.902 186.281 363.902 191.654C363.902 197.027 368.151 201.901 373.632 202.5C373.665 202.467 373.715 202.5 373.715 202.5C374.848 202.467 375.948 202.417 377.047 202.334C377.047 202.334 377.075 202.323 377.131 202.301C404.054 200.637 418.082 188.127 418.082 157.284V64.7563C418.082 58.3682 412.851 53.1446 406.403 53.1446L406.37 53.1279Z" fill="#662D91"/><path d="M525.06 116.41H449.088C452.653 135.275 467.564 144.907 486.241 144.907C495.637 144.907 504.234 142.495 511.381 137.671C514.48 135.575 518.579 135.808 521.178 138.503L521.644 138.985C525.06 142.512 524.876 148.118 521.228 151.212C511.748 159.281 498.619 164.205 483.708 164.205C454.119 164.205 427.246 143.876 427.246 107.627C427.246 71.3772 454.319 51.0483 482.026 51.0483C507.566 51.0483 535.239 67.7839 535.306 106.179C535.306 111.835 530.707 116.427 525.043 116.427L525.06 116.41ZM448.871 99.2255H514.147C512.881 80.3605 497.77 70.7284 482.242 70.7284C466.715 70.7284 452.237 79.9447 448.871 99.2255Z" fill="#662D91"/><path d="M641.567 116.41H565.596C569.161 135.275 584.072 144.907 602.749 144.907C612.145 144.907 620.742 142.495 627.889 137.671C630.988 135.575 635.086 135.808 637.685 138.503L638.152 138.985C641.567 142.512 641.384 148.118 637.735 151.212C628.256 159.281 615.127 164.205 600.216 164.205C570.627 164.205 543.754 143.876 543.754 107.627C543.754 71.3772 570.827 51.0483 598.533 51.0483C624.074 51.0483 651.747 67.7839 651.814 106.179C651.814 111.835 647.215 116.427 641.551 116.427L641.567 116.41ZM565.379 99.2255H630.655C629.389 80.3605 614.278 70.7284 598.75 70.7284C583.222 70.7284 568.745 79.9447 565.379 99.2255Z" fill="#662D91"/><path d="M760.17 97.9613V150.564C760.17 156.935 755.006 162.092 748.625 162.092H748.408C742.027 162.092 736.863 156.935 736.863 150.564V101.738C736.863 82.673 726.366 71.9762 710.206 71.9762C694.045 71.9762 683.349 82.6563 683.349 101.738V150.564C683.349 156.935 678.184 162.092 671.804 162.092C665.423 162.092 660.258 156.935 660.258 150.564V64.6398C660.258 58.2683 665.423 53.1112 671.804 53.1112C678.184 53.1112 683.349 58.2683 683.349 64.6398V69.4642C689.23 59.3996 700.776 51.0151 718.403 51.0151C740.861 51.0151 760.17 65.0557 760.17 97.9613Z" fill="#662D91"/><path d="M854.186 53.1108C861.65 53.1108 866.698 60.7134 863.782 67.5673L823.731 162.075L809.236 195.613C807.587 199.422 803.822 201.901 799.673 201.901C792.143 201.901 787.094 194.149 790.143 187.278L801.706 161.243L762.254 67.5507C759.371 60.6967 764.403 53.1108 771.867 53.1108H772.883C777.115 53.1108 780.93 55.6727 782.529 59.5821L813.051 134.21L843.357 59.5988C844.956 55.6727 848.771 53.1108 853.02 53.1108H854.203H854.186Z" fill="#662D91"/><path d="M415.182 30.4198C420.03 25.5788 420.03 17.7267 415.182 12.869C410.333 8.02803 402.47 8.02803 397.605 12.869C392.757 17.71 392.757 25.5621 397.605 30.4198C402.453 35.2608 410.317 35.2608 415.182 30.4198Z" fill="#662D91"/></g></svg></template>
 
 <script>
 /* ---------- Demo build. Sample data only: the name and every number are made up. ---------- */
-const BONUS_URL = "";
+/* Proposed hashtags, pending Marketing. */
+const HASHTAG = {en:"#MyYearWithJeeny", ar:"#سنتي_مع_جيني"};
 /* Commercial's 11 personalities (rules file, 23 Dec 2026). The backend picks one; the value is the badge and copy key. */
 const PERSONAS = {FREE_SPIRIT:"free", KING_OF_THE_ROAD:"king", UNSTOPPABLE_CAPTAIN:"iron", RECORD_BREAKER:"record", CHALLENGE_CHASER:"challenge",
   HIGHWAY_HERO:"highway", NIGHT_FALCON:"night", EARLY_BIRD:"morning", SHOOTING_STAR:"star", CITY_LIGHTS_CAPTAIN:"evening", GOLDEN_HOUR_HERO:"afternoon"};
@@ -395,9 +403,13 @@ const T = {
   "REC-TOTAL":"TOTAL = ONE GREAT YEAR", "SHARE":"Share My Recap",
   "THANKS-H":"Thanks for being with us this year!",
   "THANKS-WISH":"Wishing you a brighter year ahead and many more great rides together.",
-  "THANKS-SIGN":"Jeeny", "THANKS-CTA":"Earn My {month} Bonus",   // NEW, replaces "Start My 2027 Ride": opens next month's bonus campaign
-  "SHARE-TEXT":"My {year} with Jeeny: {rides} rides and {km} km.",
-  "SHARE-KM":"I drove {km} km with passengers on Jeeny in {year}.", "SHARE-REV":"{five} five-star rides on Jeeny in {year}.", "SHARE-BTN":"Share It",
+  "THANKS-SIGN":"Jeeny",
+  "SHARE-TEXT":"My {year} with Jeeny: {rides} rides, {km} km and {pax} passengers. Thank you to everyone who rode with me.",
+  "SHARE-TEXT-0":"My {year} with Jeeny: {rides} rides and {km} km.",
+  "SHARE-KM":"I drove {km} km with passengers on Jeeny in {year}.", "SHARE-REV":"My passengers gave me {five} five-star rides on Jeeny in {year}. Thank you.",
+  "SHARE-PERS":"My {year} Jeeny personality: {persona}.", "SHARE-BTN":"Share It",
+  "POST-PILL":"My {year} with Jeeny", "POST-RIDES":"Rides", "POST-KM":"Kilometres", "POST-PAX":"Passengers", "POST-FIVE":"Five-star rides",
+  "POST-AREA":"Top area", "POST-MONTH":"Best month", "SAVE-HINT":"Press and hold the picture to save it.", "SAVE-CLOSE":"Close",
   "TOAST":"Sharing isn't available in this browser.",
   "ERR-LINK-T":"We couldn't open your year.", "ERR-LINK-B":"Open it again from the menu in the Jeeny app.",
   "ERR-READY-T":"Your year in review isn't ready yet.", "ERR-READY-B":"It is made for drivers who completed rides this year.",
@@ -443,9 +455,13 @@ const T = {
   "REC-TOTAL":"المجموع = سنة حلوة مرّة", "SHARE":"شارك ملخّصك",
   "THANKS-H":"شكراً لأنك كنت معنا هالسنة",
   "THANKS-WISH":"نتمنى لك سنة أحلى، وإحنا جنبك في كل مشوار.",
-  "THANKS-SIGN":"جيني", "THANKS-CTA":"اكسب مكافأة {month}",
-  "SHARE-TEXT":"سنتي {year} مع جيني: {rides} مشوار و{km} كم.",
-  "SHARE-KM":"سقت {km} كم مع الركاب على جيني في {year}.", "SHARE-REV":"{five} مشوار بخمس نجوم على جيني في {year}.", "SHARE-BTN":"شاركها",
+  "THANKS-SIGN":"جيني",
+  "SHARE-TEXT":"سنتي {year} مع جيني: {rides} مشوار، {km} كم و{pax} راكب. شكرًا لكل من ركب معي.",
+  "SHARE-TEXT-0":"سنتي {year} مع جيني: {rides} مشوار و{km} كم.",
+  "SHARE-KM":"سقت {km} كم مع الركاب على جيني في {year}.", "SHARE-REV":"ركابي أعطوني {five} مشوار بخمس نجوم على جيني في {year}. شكرًا لكم.",
+  "SHARE-PERS":"شخصيتي مع جيني في {year}: {persona}.", "SHARE-BTN":"شاركها",
+  "POST-PILL":"سنتي {year} مع جيني", "POST-RIDES":"المشاوير", "POST-KM":"الكيلومترات", "POST-PAX":"الركاب", "POST-FIVE":"مشاوير بخمس نجوم",
+  "POST-AREA":"أكثر منطقة", "POST-MONTH":"أقوى شهر", "SAVE-HINT":"اضغط مطولًا على الصورة لحفظها.", "SAVE-CLOSE":"إغلاق",
   "TOAST":"المشاركة غير متاحة في هذا المتصفح.",
   "ERR-LINK-T":"تعذّر فتح ملخص عامك.", "ERR-LINK-B":"افتحه مرة أخرى من القائمة في تطبيق Jeeny.",
   "ERR-READY-T":"ملخص عامك غير جاهز بعد.", "ERR-READY-B":"الملخص متاح للشركاء الذين أكملوا مشاوير هذا العام.",
@@ -479,7 +495,7 @@ const $ = s => document.querySelector(s), stage = $("#stage");
 const fmt = (n,d=0) => Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
 const raw = k => (lang==="ar" ? ((D && D.jo && T.ar_jo[k]!==undefined) ? T.ar_jo[k] : T.ar[k]) : T.en[k]);
 function t(k, extra){
-  const v = Object.assign(D ? {name:bdi(D.name), year:num(D.year), next:num(D.year+1), rides:fmt(D.rides), km:fmt(D.km), five:fmt(D.five)} : {}, extra||{});
+  const v = Object.assign(D ? {name:bdi(D.name), year:num(D.year), next:num(D.year+1), rides:fmt(D.rides), km:fmt(D.km), five:fmt(D.five), pax:fmt(D.passengers)} : {}, extra||{});
   const s = raw(k); return (s===undefined ? (T.en[k]||k) : s).replace(/\{(\w+)\}/g,(_,x)=>v[x]===undefined?"":v[x]);
 }
 const plain = s => s.replace(/<[^>]+>/g,"");
@@ -702,7 +718,7 @@ function build(){
       <p class="a1" style="--d:10;margin:14px 0 10px;font-size:14px;color:var(--mist);text-align:center">${t("PERS-COUNT",{n:num(keys.length)})}</p>
       <div class="brow a1" style="--d:11" aria-hidden="true">${keys.map(k=>`<span class="${k===me.key?"me":""}">${badge(k)}</span>`).join("")}</div>
       <div class="grow1"></div>
-      <button class="btn btnP shine a1" style="--d:12" data-act="share" data-card="slide">${SHARE_I}${esc(me.button || plain(t("SHARE-BTN")))}</button>
+      <button class="btn btnP shine a1" style="--d:12" data-act="share" data-card="slide" data-text="SHARE-PERS">${SHARE_I}${esc(me.button || plain(t("SHARE-BTN")))}</button>
     </section>`);
   }
 
@@ -741,7 +757,6 @@ function build(){
     <div class="grow1"></div>
     <div class="a1" style="--d:7;display:flex;flex-direction:column;gap:12px">
       <button class="btn btnP shine" data-act="share">${SHARE_I}${t("SHARE")}</button>
-      <button class="btn btnO" data-act="bonus"><span>${t("THANKS-CTA",{month:monthName(0)})}</span></button>
     </div>
   </section>`);
 
@@ -791,7 +806,7 @@ const FX = (() => {
 /* ---------- HTML-in-canvas (Chrome 157 and later). Two uses, both optional:
    1. the slide you leave is drawn into a canvas and swept away in bands, which plain CSS cannot do to live HTML;
    2. the receipt is drawn into a canvas and shared as a picture.
-   Where the API is missing (iOS, older Android WebView) the page falls back to a CSS wipe and a text share. ---------- */
+   Where the API is missing (iOS, older Android WebView) the page falls back to a CSS wipe and the summary poster. ---------- */
 const HIC = (() => {
   const c = $("#hic"); let x = null, ok = false, sweeps = 0;
   try { x = c.getContext("2d"); ok = typeof x.drawElementImage === "function" && typeof c.requestPaint === "function"; } catch(e){}
@@ -964,25 +979,112 @@ function applyHide(scope){
   });
   (scope||document).querySelectorAll("[data-act=hide]").forEach(b => { b.innerHTML = D.hide ? EYE.off : EYE.on; b.setAttribute("aria-label", plain(t(D.hide ? "EARN-SHOW" : "EARN-HIDE"))); });
 }
-/* slide: share a picture of that slide. No slide: share the receipt. Falls back to a line of text. */
+/* ---------- Summary poster. Drawn with plain canvas calls, so it works on every phone, with or without HTML-in-canvas.
+   No earnings and no campaigns on it: this is what drivers post. ---------- */
+const POSTER = (() => {
+  const W = 1080, H = 1350;
+  const img = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+  function rr(x, a, b, w, h, r){ x.beginPath(); x.moveTo(a+r,b); x.arcTo(a+w,b,a+w,b+h,r); x.arcTo(a+w,b+h,a,b+h,r); x.arcTo(a,b+h,a,b,r); x.arcTo(a,b,a+w,b,r); x.closePath(); }
+  async function make(){
+    const ar = lang==="ar", fam = ar ? '"Baloo Bhaijaan 2","Poppins",sans-serif' : '"Poppins",sans-serif';
+    try { await Promise.all([document.fonts.load('700 60px '+fam, ar?"سنة":"A1"), document.fonts.load('600 40px '+fam, ar?"سنة":"A1"), document.fonts.load('700 60px "Poppins"',"1")]); } catch(e){}
+    const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+    const font = (wt, px) => x.font = wt+" "+px+"px "+fam;
+    const fitText = (txt, wt, px, max) => { font(wt, px); while(x.measureText(txt).width > max && px > 20){ px -= 2; font(wt, px); } return px; };
+    x.direction = ar ? "rtl" : "ltr"; x.textBaseline = "alphabetic";
+
+    // ground
+    x.fillStyle = "#541187"; x.fillRect(0,0,W,H);
+    x.fillStyle = "rgba(255,255,255,.09)"; for(let j=30;j<H;j+=44) for(let i=30;i<W;i+=44){ x.beginPath(); x.arc(i,j,3,0,7); x.fill(); }
+    // starburst, top corner
+    x.save(); x.translate(ar ? 150 : W-150, 170); x.rotate(.2); x.fillStyle = "#BFD730"; x.beginPath();
+    for(let i=0;i<28;i++){ const r = i%2 ? 92 : 118, a = i*Math.PI/14; x.lineTo(Math.cos(a)*r, Math.sin(a)*r); } x.closePath(); x.fill();
+    x.fillStyle = "#410E5D"; x.textAlign = "center"; x.direction = "ltr"; x.font = '700 58px "Poppins",sans-serif'; x.fillText(String(D.year), 0, 21); x.restore();
+    x.direction = ar ? "rtl" : "ltr";
+
+    // logo, white
+    try {
+      const svg = $("#logo").innerHTML.replace(/fill="#662D91"/g,'fill="#FFFFFF"').replace("<svg ",'<svg width="865" height="212" ');
+      const lg = await img("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)); const lw = 250, lh = lw*212/865;
+      x.drawImage(lg, ar ? W-80-lw : 80, 96, lw, lh);
+    } catch(e){}
+
+    const edge = ar ? W-80 : 80; x.textAlign = "start";
+    // pill
+    const pill = plain(t("POST-PILL")); font(700, 34); const pw = x.measureText(pill).width + 56;
+    x.fillStyle = "#BFD730"; rr(x, ar ? edge-pw : edge, 236, pw, 66, 33); x.fill();
+    x.fillStyle = "#410E5D"; x.fillText(pill, ar ? edge-28 : edge+28, 281);
+    // name and personality
+    let y = 400; x.fillStyle = "#FFFFFF";
+    const iso = v => "\u2068"+v+"\u2069";   // keeps a Latin name or area intact inside an Arabic line
+    if(D.short){ fitText(D.short, 700, 84, W-160); x.fillText(iso(D.short), edge, y); y += 66; }
+    const me = D.persona ? persona() : null;
+    if(me && me.name){ x.fillStyle = "#BFD730"; fitText(me.name, 600, 46, W-160); x.fillText(me.name, edge, y); }
+
+    // white card with the numbers
+    const cx = 60, cy = 520, cw = W-120, ch = 664;
+    x.save(); x.translate(W/2, cy+ch/2); x.rotate(ar ? .012 : -.012); x.translate(-W/2, -(cy+ch/2));
+    x.fillStyle = "rgba(26,19,71,.35)"; rr(x, cx+10, cy+14, cw, ch, 36); x.fill();
+    x.fillStyle = "#FFFFFF"; rr(x, cx, cy, cw, ch, 36); x.fill();
+    x.fillStyle = "rgba(191,215,48,.9)"; x.save(); x.translate(W/2, cy); x.rotate(-.04); x.fillRect(-90,-20,180,40); x.restore();
+    const cells = [["POST-RIDES", D.rides], ["POST-KM", D.km], ["POST-PAX", D.passengers], ["POST-FIVE", D.five]].filter(v => v[1] > 0);
+    const colW = cw/2, rowH = 220;
+    cells.forEach((v, i) => {
+      const col = i%2, row = i>>1, lone = cells.length%2 && i===cells.length-1;
+      const mid = lone ? W/2 : cx + colW*((ar ? 1-col : col)+.5), top = cy + 60 + row*rowH;
+      x.textAlign = "center"; x.direction = "ltr"; x.fillStyle = "#541187"; const n = fmt(v[1]);
+      let px = 96; x.font = '700 '+px+'px "Poppins",sans-serif'; while(x.measureText(n).width > colW-60 && px > 40){ px -= 4; x.font = '700 '+px+'px "Poppins",sans-serif'; }
+      x.fillText(n, mid, top+96);
+      x.direction = ar ? "rtl" : "ltr"; x.fillStyle = "#7A6A8C"; const lab = plain(t(v[0])); fitText(lab, 600, 32, colW-40); x.fillText(lab, mid, top+150);
+    });
+    // area and month, one line each
+    const rowsY = cy + 60 + Math.ceil(cells.length/2)*rowH + 10, extra = [];
+    if(D.pick.length) extra.push(["POST-AREA", D.pick[0]]);
+    if(D.months && peakI>=0) extra.push(["POST-MONTH", monthName(peakI)]);
+    x.strokeStyle = "#E0CDEF"; x.lineWidth = 3; x.setLineDash([10,10]); x.beginPath(); x.moveTo(cx+50, rowsY); x.lineTo(cx+cw-50, rowsY); x.stroke(); x.setLineDash([]);
+    extra.forEach((v, i) => {
+      const yy = rowsY + 66 + i*60, a0 = ar ? cx+cw-56 : cx+56, a1 = ar ? cx+56 : cx+cw-56;
+      x.textAlign = "start"; x.fillStyle = "#7A6A8C"; font(600, 32); const lab = plain(t(v[0])); x.fillText(lab, a0, yy); const lw = x.measureText(lab).width;
+      x.textAlign = "end"; x.fillStyle = "#1A1347"; fitText(String(v[1]), 700, 34, cw-150-lw); x.fillText(iso(String(v[1])), a1, yy);
+    });
+    x.restore();
+
+    // hashtag
+    x.textAlign = "center"; x.fillStyle = "#BFD730"; const tag = HASHTAG[ar ? "ar" : "en"]; fitText(tag, 700, 52, W-160); x.fillText(tag, W/2, H-74);
+    return await new Promise(f => c.toBlob(f, "image/png"));
+  }
+  return {make};
+})();
+
+/* Share a picture and a caption. The picture is the slide itself where the browser can draw HTML into a canvas,
+   and the summary poster everywhere else. Where the browser cannot share a file, the poster opens for a long-press save. */
 async function share(slide, key){
-  const text = plain(t(key || "SHARE-TEXT")), title = document.title;
-  let done = false;
-  try {
-    const blob = slide ? await HIC.slidePicture(slide, 3) : await HIC.picture($("#paper"), 3);
-    if(blob){
-      const file = new File([blob], "jeeny-"+D.year+".png", {type:"image/png"});
-      if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title, text}); done = true; }
-    }
-  } catch(e){ if(e && e.name==="AbortError") done = true; }
-  if(done) return;
+  const who = D.persona ? persona() : null;
+  if(!key) key = D.passengers>0 ? "SHARE-TEXT" : "SHARE-TEXT-0";
+  const text = plain(t(key, {persona: who ? who.name : ""})) + " " + HASHTAG[lang==="ar" ? "ar" : "en"], title = document.title;
+  let blob = null;
+  try { if(slide) blob = await HIC.slidePicture(slide, 3); } catch(e){}
+  if(!blob){ try { blob = await POSTER.make(); } catch(e){} }
+  if(blob){
+    const file = new File([blob], "jeeny-"+D.year+".png", {type:"image/png"});
+    try {
+      if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title, text}); return; }
+    } catch(e){ if(e && e.name==="AbortError") return; }
+    saver(blob, text); return;
+  }
   if(navigator.share) navigator.share({title, text}).catch(()=>{}); else toast(t("TOAST"));
 }
+function saver(blob, text){
+  const el = $("#saver"), im = $("#saverImg"); if(im.src) URL.revokeObjectURL(im.src);
+  im.src = URL.createObjectURL(blob); $("#saverCap").textContent = text; $("#saverHint").textContent = plain(t("SAVE-HINT")); $("#saverClose").textContent = plain(t("SAVE-CLOSE"));
+  el.hidden = false; paused = true;
+}
+$("#saverClose").addEventListener("click", e => { e.stopPropagation(); $("#saver").hidden = true; paused = false; });
+["pointerdown","pointerup","click"].forEach(n => $("#saver").addEventListener(n, e => e.stopPropagation()));
 $("#slides").addEventListener("click",e=>{
   const a = e.target.closest("[data-act]"); if(!a) return;
   if(a.dataset.act==="next") show(cur+1, 1, FX.H*.85);
   if(a.dataset.act==="close") closeView();
-  if(a.dataset.act==="bonus"){ if(BONUS_URL) location.href = BONUS_URL; else closeView(); }
   if(a.dataset.act==="hide"){ D.hide = !D.hide; applyHide(); buzz(6); }
   if(a.dataset.act==="share") share(a.dataset.card==="slide" ? a.closest(".slide") : null, a.dataset.text);
 });
