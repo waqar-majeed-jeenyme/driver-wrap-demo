@@ -8,16 +8,19 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23662D91%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23BFD730%27/%3E%3C/svg%3E">
 <title>Your year with Jeeny</title>
 <style>
-@font-face{font-family:"JeenyStyle";src:url("fonts/JeenyStyle-Regular.ttf");font-weight:400}
+@font-face{font-family:"Poppins";src:url("fonts/Poppins-Regular.ttf");font-weight:400}
+@font-face{font-family:"Poppins";src:url("fonts/Poppins-SemiBold.ttf");font-weight:600}
+@font-face{font-family:"Poppins";src:url("fonts/Poppins-Bold.ttf");font-weight:700}
+@font-face{font-family:"Baloo Bhaijaan 2";src:url("fonts/BalooBhaijaan2-VariableFont_wght.ttf");font-weight:400 800}
+/* JeenyStyle, the app font, is loaded only for the official riyal symbol (U+20C1), which Poppins does not have. */
 @font-face{font-family:"JeenyStyle";src:url("fonts/JeenyStyle-SemiBold.ttf");font-weight:600}
-@font-face{font-family:"JeenyStyle";src:url("fonts/JeenyStyle-Bold.ttf");font-weight:700}
 :root{--purple:#662D91;--deep:#410E5D;--ink:#1A1347;--lime:#BFD730;--teal:#009689;--teal-d:#00786F;--mist:#ECDFF6;--mute:#7A6A8C;--px:0;--py:0;--k:1}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#FFFFFF;color:var(--ink)}
-/* One font for everything, as the Arabic formatting handover (29 Nov 2026) sets out: JeenyStyle carries Latin, Arabic, digits and the riyal. */
-body{font-family:"JeenyStyle",system-ui,sans-serif;font-weight:600;display:flex;align-items:center;justify-content:center;overflow:hidden}
+body{font-family:"Poppins",system-ui,sans-serif;font-weight:600;display:flex;align-items:center;justify-content:center;overflow:hidden}
+html[lang="ar"] body{font-family:"Baloo Bhaijaan 2","Poppins",system-ui,sans-serif}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-.n{font-family:"JeenyStyle",sans-serif;font-weight:600;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.n{font-family:"Poppins",sans-serif;font-weight:600;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .reg{font-weight:400}
 
 .stage{position:relative;width:100%;height:100%;max-width:430px;background:#FFFFFF;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -136,7 +139,7 @@ html[lang="ar"] .start h1{letter-spacing:0;line-height:1.25}
 .earn .amt{display:flex;align-items:baseline;gap:10px;margin-top:4px;color:var(--lime);white-space:nowrap;direction:ltr}
 .earn .amt.jd .n{font-size:40px}
 html[dir="rtl"] .earn .amt{justify-content:flex-end}
-.earn .amt .riyal{font-size:50px}
+.earn .amt .riyal{font-size:50px;font-family:"JeenyStyle","Poppins",sans-serif}
 .earn .amt .n{font-size:50px;letter-spacing:-1px}
 .earn .amt .cur{font-size:50px;letter-spacing:-1px}
 .earn .eye{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);color:#FFFFFF;display:flex;align-items:center;justify-content:center}
@@ -173,7 +176,7 @@ html[dir="rtl"] .earn .amt{justify-content:flex-end}
 
 /* 10 month */
 .months{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;height:186px;direction:ltr}
-.m{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-family:"JeenyStyle";font-size:11px;font-weight:400;color:var(--mute);position:relative}
+.m{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-family:"Poppins";font-size:11px;font-weight:400;color:var(--mute);position:relative}
 .m b{display:block;width:100%;max-width:20px;border-radius:8px;background:#E0CDEF;transform-origin:bottom}
 .m.peak b{background:var(--lime);box-shadow:0 0 0 3px #FFFFFF,3px 4px 0 3px rgba(65,14,93,.16)}
 .m.peak span{color:var(--purple);font-weight:600}
@@ -837,7 +840,7 @@ const HIC = (() => {
       const g = cv.getContext("2d"); g.fillStyle = "#662D91"; g.fillRect(0,0,cv.width,cv.height);
       g.fillStyle = "rgba(255,255,255,.12)"; for(let yy=11;yy<h;yy+=22) for(let xx=11;xx<w;xx+=22){ g.beginPath(); g.arc(xx*scale,yy*scale,1.4*scale,0,6.3); g.fill(); }
       g.drawElementImage(el, pad*scale, pad*scale, w0*scale, h0*scale);
-      g.fillStyle = "#BFD730"; g.font = `600 ${15*scale}px JeenyStyle, sans-serif`; g.textAlign = "center"; g.fillText("jeeny · "+D.year, cv.width/2, (h-18)*scale);
+      g.fillStyle = "#BFD730"; g.font = `600 ${15*scale}px Poppins, sans-serif`; g.textAlign = "center"; g.fillText("jeeny · "+D.year, cv.width/2, (h-18)*scale);
       return await new Promise(f => cv.toBlob(f, "image/png"));
     } catch(e){ return null; } finally { cv.remove(); }
   }
@@ -856,7 +859,7 @@ const HIC = (() => {
       cv.height = h*scale; cv.style.height = h+"px";
       await new Promise(f => requestAnimationFrame(() => requestAnimationFrame(f)));
       const g = cv.getContext("2d"); g.drawElementImage(el, 0, 0, w*scale, h*scale);
-      g.fillStyle = slide.classList.contains("dk") ? "#BFD730" : "#662D91"; g.font = `600 ${15*scale}px JeenyStyle, sans-serif`; g.textAlign = "center"; g.fillText("jeeny · "+D.year, cv.width/2, (h-28)*scale);
+      g.fillStyle = slide.classList.contains("dk") ? "#BFD730" : "#662D91"; g.font = `600 ${15*scale}px Poppins, sans-serif`; g.textAlign = "center"; g.fillText("jeeny · "+D.year, cv.width/2, (h-28)*scale);
       return await new Promise(f => cv.toBlob(f, "image/png"));
     } catch(e){ return null; } finally { cv.remove(); }
   }
